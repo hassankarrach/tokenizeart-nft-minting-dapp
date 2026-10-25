@@ -1,0 +1,20 @@
+{
+  "transactionHash": "0x8ae38967b3cbf321f7f1e230b9a8a22f1eccc320e1ca7520d337e0e87f61d68f",
+  "contractAddress": "0xc4ce85c6b21219755ccee38b948084cf92314cfd",
+  "blockNumber": 11990187,
+  "timestampUTC": "2026-10-25T10:10:24.000Z",
+  "deployer": "0xa798e1210b6e5803bf491944713bb5bb5ed3d330",
+  "status": "success",
+  "name": "42 - On-chain Edition",
+  "symbol": "ART42OC",
+  "totalMinted": 0,
+  "tokenId": 1,
+  "maxSupply": 1,
+  "runtimeBytes": 6573,
+  "localRuntimeBytes": 6573,
+  "runtimeMatchesLocal": true,
+  "executableMatchesLocal": true,
+  "runtimeKeccak256": "0x26f405d7957b08c549592996a6fbf60397c95ce67ae1883a6e2e547e2208e6c4",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\"><title>42 - On-chain Edition</title><desc>A mint-green 42 on a dark geometric badge, by hkarrach.</desc><rect width=\"512\" height=\"512\" rx=\"48\" fill=\"#101817\"/><rect x=\"24\" y=\"24\" width=\"464\" height=\"464\" rx=\"30\" fill=\"none\" stroke=\"#39554b\" stroke-width=\"2\"/><path d=\"M48 112V64h48M416 64h48v48M48 400v48h48M416 448h48v-48\" fill=\"none\" stroke=\"#baff8b\" stroke-width=\"4\"/><circle cx=\"256\" cy=\"256\" r=\"164\" fill=\"#16291f\"/><path d=\"M92 340h328M92 172h328\" stroke=\"#284b36\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#baff8b\" stroke-width=\"27\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M183 166l-58 103h108M210 166v167\"/><path d=\"M283 190c0-49 101-49 101 0 0 35-101 83-101 134h107\"/></g><g fill=\"#baff8b\"><circle cx=\"238\" cy=\"64\" r=\"3\"/><circle cx=\"256\" cy=\"64\" r=\"3\"/><circle cx=\"274\" cy=\"64\" r=\"3\"/></g><text x=\"256\" y=\"405\" fill=\"#dfe9d9\" font-family=\"monospace\" font-size=\"17\" text-anchor=\"middle\" letter-spacing=\"3\">HKARRACH</text><text x=\"256\" y=\"433\" fill=\"#8fa591\" font-family=\"monospace\" font-size=\"11\" text-anchor=\"middle\" letter-spacing=\"2\">ON-CHAIN / ONE OF ONE</text></svg>",
+  "svgBytes": 1182
+}

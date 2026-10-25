@@ -1,0 +1,17 @@
+{
+  "contract": "code/Art42.sol:Art42",
+  "compiler": "0.8.30",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "evmVersion": "shanghai",
+  "viaIR": false,
+  "openzeppelin": "5.4.0",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    "ipfs://bafybeia33nhwz2g4fut2iatgrsdzgbcg7pg5qh7ow7ry7gsp4aoq2s4ylu/"
+  ],
+  "valueWei": "0"
+}

@@ -34,6 +34,10 @@ Build output: ignored `artifacts/Art42.json`, including ABI, bytecode and compil
 
 Finalize all **ten** artworks, 42 overlays and metadata; pin and verify images and metadata on IPFS. The contract permits token 10 from deployment onward, so do not deploy while its metadata is missing. Supply the real directory URI only after independently checking all ten `<id>.json` files. URI errors cannot be corrected after deployment. Pinning still requires ongoing storage availability.
 
-No public deployment or frontend contract integration is included yet. The collection page continues to show a disabled Mint button. Tests use an explicitly fictional local URI; it is not a deployment input.
+The contract is deployed on Sepolia; see `../deployment/sepolia-deployment.json`. The collection page supports mint/transfer review and MetaMask signing. Tests use an explicitly fictional local URI; it is not a deployment input.
 
 Validation: clean `npm ci`, compilation, and all seven behavior tests passed locally. Ganache uses its JavaScript fallback on Node 24 when the optional native µWS binary is unavailable; this affects local performance, not contract behavior.
+
+## Separate bonus source
+
+[`bonus/Art42OnChain.sol`](bonus/Art42OnChain.sol) implements one additional NFT with complete on-chain JSON and SVG. Its tests are under `bonus/test/`. Use `npm run compile:bonus` and `npm run test:bonus`; the ordinary compile/test commands still target the mandatory Art42 contract. See the [bonus overview](../documentation/bonus.md) for the distinct addresses, interfaces, and deployment/mint walkthrough.

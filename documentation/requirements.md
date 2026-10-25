@@ -1,28 +1,26 @@
-# Subject requirements and evidence
+# Requirements and evidence
 
-Source: supplied TokenizeArt v1.00 text. No correction sheet for this project has been supplied. Do not import Tokenizer-specific grading requirements as if they applied here.
+Sources: supplied [TokenizeArt v1.00 subject](subject-v1.00.txt) and the saved [community correction mirror](references/tokenizeart-correction-42evalhub.txt), retrieved October 24, 2026. The subject and actual campus evaluation sheet take precedence over the mirror. This table records evidence, not a guaranteed grade.
 
-| ID | Classification / source | Requirement | Planned evidence | Status |
-| --- | --- | --- | --- | --- |
-| M1 | Mandatory IV.1 | NFT representation contains a correctly displayed 42, with no insulting content | Reviewed original image and provenance | Pending |
-| M2 | Mandatory IV.1 | Image stored using distributed registry technology | IPFS image URI, CID, pin and independent retrieval checks | Pending |
-| M3 | Mandatory IV.2 | Root README explains choices and reasons | README expanded with final decisions | Scaffold |
-| M4 | Mandatory IV.2 | Respect chosen blockchain NFT standard | ERC-721 / ERC-165 behavior, source review, tests | Implemented locally; public evidence pending |
-| M5 | Mandatory IV.2 | Manage metadata; artist is school login; name includes 42 and a title | JSON, tokenURI, retrieved metadata, login confirmation | Pending |
-| M6 | Mandatory IV.2 | Understand tools/language; no real money required | Testnet setup and defense walkthrough | Pending |
-| M7 | Mandatory IV.2 | Readable, commented code in root code/ | Contract, tests and code explanation | Implemented |
-| M8 | Mandatory IV.2 | Minimal operations and security/privilege explanation | Mint/read/transfer demo, authorization and receiver failures | Pending |
-| M9 | Mandatory IV.3 | Deployment materials in separate root folder | deployment/ with reproducible working instructions | Scaffold |
-| M10 | Mandatory IV.3 | Mint on a public blockchain; record public address and network | Confirmed deployment/mint receipts, chain ID, contract, token ID | Pending |
-| M11 | Mandatory IV.3 | Display NFT and confirm owner | Resolve tokenURI/image and read ownerOf before/after transfer | Pending |
-| M12 | Mandatory IV.3 | Clear root documentation/ explaining operation/use | Setup, storage, deploy, mint, display, security and defense guides | Scaffold |
-| S1 | Submission VI | Evaluate work in submitted repository | Clean-clone rehearsal; separate authorized school submission | Pending |
-| B1 | Bonus V | Beautiful NFT | Polished artwork and visual review | Optional |
-| B2 | Bonus V | Graphical website for minting | Wallet mint flow and error handling | Optional |
-| B3 | Bonus V | Metadata and image stored directly on-chain | Decodable on-chain metadata and complete image bytes | Optional |
+| Requirement | Implementation / evidence | Remaining demonstration |
+| --- | --- | --- |
+| Artwork visibly includes 42 | Ten branded PNGs and hashes in `assets/collection.json`; user-confirmed wallet display | Show the artwork in the owning wallet |
+| Distributed image storage | Published IPFS image and metadata directories; [storage guide](storage.md) | Keep content pinned; all-ten independent hash audit is not recorded |
+| Explain blockchain/language choices | Root [README](../README.md) | Explain the tradeoffs during correction |
+| NFT standard and readable source | ERC-721/ERC-165, OpenZeppelin, [contract policy/tests](../code/README.md) | Explain ownership, approvals, safe receivers, and immutable metadata |
+| Metadata includes login and 42/title | `hkarrach`, names containing 42; token #6 metadata retrieved through its contract URI | Read live tokenURI and display its JSON/image |
+| Deployment materials | [Remix guide](../deployment/README.md), settings, compiler, public records | Deploy a fresh instance when required by the evaluator |
+| Public mint | [Token #6 mint](../mint/sepolia-mint-token-6.json) and [explorer evidence](../mint/evidence/token-6-blockscout.json); token #1 user-confirmed | Mint an available token during correction |
+| Display and ownership | MetaMask display confirmed through the [local gateway](local-nft-gateway.md); app reads live owner/metadata | Read current ownerOf; a historical mint recipient is not current ownership proof |
+| Documentation and required folders | Root README; `code/`, `deployment/`, `mint/`, `documentation/` | Rehearse from the submitted checkout |
+| Graphical minting website bonus | `/collection` and `/bonus`, MetaMask review/signing, availability and transaction feedback | Demonstrate the configured public deployment |
+| On-chain image and metadata bonus | Separate [Art42OnChain edition](bonus.md); public deployment and exact runtime match verified | Public bonus mint and wallet display are not yet recorded; explain that this is a separate edition |
+| Artwork quality bonus | Original reviewed collection | Evaluator judgment |
 
-The example tree includes mint/; retain it for clear minting materials even though the prose explicitly names code/ and documentation/ and leaves the deployment folder name open.
+The mandatory contract stores IPFS references; only the separate bonus stores complete artwork and metadata on-chain. The subject does not explicitly guarantee that a separate edition earns the bonus. Show both parts clearly.
 
-The subject does not explicitly require a token name containing 42 separately from the metadata name; we will include 42 in both anyway. It does not prescribe a supply, public minting, marketplace listing, royalties, payment, multisig, or live redeployment during defense. Explorer source verification is a useful transparency step, not an explicitly stated standalone requirement in this supplied text.
+The correction mirror asks for deployment and minting with the evaluator. Use root `.env` to configure fresh addresses without changing application logic. The bonus has one mint per deployment; deploy another instance if a new mint is required.
 
-The extracted text references image examples that were not included. Use an unambiguous readable 42 and review the original PDF illustrations if available before finalizing art.
+The subject's video paragraph concerns an optional demonstration recording and requests a link. The mirror's preliminary wording is broader; neither explicitly discusses frontend animation clips. Runtime MP4s are retained as application assets. Link any separate demonstration recording and check the actual campus interpretation.
+
+Explorer source verification, a separate transfer transaction, marketplace listing, and all-ten hash checking are useful evidence but are not separate mandatory checks explicitly listed in the saved subject. The repository contains no saved public bonus mint or transfer receipt; do not substitute local test transactions for that evidence.

@@ -13,3 +13,7 @@ coverage/
 
 # Generated IPFS upload staging duplicates canonical assets.
 assets/ipfs-upload/
+
+# Python runtime caches.
+__pycache__/
+*.pyc

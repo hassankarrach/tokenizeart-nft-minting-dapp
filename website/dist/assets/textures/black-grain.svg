@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" seed="42" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude="1" exponent="1.8" offset="0"/>
+        <feFuncG type="gamma" amplitude="1" exponent="1.8" offset="0"/>
+        <feFuncB type="gamma" amplitude="1" exponent="1.8" offset="0"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="fibres" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".32 .045" numOctaves="3" seed="17" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude="1" exponent="3" offset="0"/>
+        <feFuncG type="gamma" amplitude="1" exponent="3" offset="0"/>
+        <feFuncB type="gamma" amplitude="1" exponent="3" offset="0"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="512" height="512" filter="url(#grain)" opacity=".25"/>
+  <rect width="512" height="512" filter="url(#fibres)" opacity=".2"/>
+</svg>

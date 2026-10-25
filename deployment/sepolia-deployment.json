@@ -1,0 +1,17 @@
+{
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "contractAddress": "0xae475e3209c9de138a1911417f632a957712fe3a",
+  "transactionHash": "0xee08977887cd65a344abbbe4af898e313f843a6494b8313ef71b581e4965ed4d",
+  "blockNumber": 11975905,
+  "timestampUTC": "2026-10-23T09:55:36Z",
+  "deployer": "0xA798E1210b6e5803Bf491944713Bb5BB5ed3D330",
+  "status": "success",
+  "evidence": "User-provided explorer screenshot; deployment hash, created address, deployer and success also confirmed by the Blockscout address transaction response retrieved 2026-10-25.",
+  "explorerTransaction": "https://sepolia.etherscan.io/tx/0xee08977887cd65a344abbbe4af898e313f843a6494b8313ef71b581e4965ed4d",
+  "explorerContract": "https://sepolia.etherscan.io/address/0xae475e3209c9de138a1911417f632a957712fe3a",
+  "constructorArgumentsVerification": "Pending: intended settings are in remix-settings.json; actual transaction input not independently checked.",
+  "sourceVerification": "Not independently confirmed",
+  "mintStatus": "Token 1 user-confirmed; token 6 independently confirmed via Blockscout mint transaction and ERC-721 transfer. See mint/ records.",
+  "explorerEvidence": "https://eth-sepolia.blockscout.com/tx/0xee08977887cd65a344abbbe4af898e313f843a6494b8313ef71b581e4965ed4d"
+}

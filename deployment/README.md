@@ -1,6 +1,52 @@
-# Compilation and future deployment
+# Deploy Art42 with Remix
 
-From the repository root with Node 24:
+The subject explicitly permits Remix (IV.2). Keep this folder and the eventual public deployment record to satisfy IV.3. Sepolia deployment succeeded; see `sepolia-deployment.json` for screenshot-confirmed transaction details. Public mint evidence is saved under `../mint/`, including independently confirmed token #6.
+
+## Before deployment
+
+Review all ten remote metadata files and their image links using the CIDs in `../assets/ipfs-status.json`. Token 1 was confirmed; independent all-file verification remains pending. The metadata base is permanent after deployment. Keep both IPFS uploads pinned.
+
+## Compile in Remix
+
+1. Open https://remix.ethereum.org and create a blank workspace.
+2. Create `code/Art42.sol` and paste the source from `../code/Art42.sol`.
+3. In the Remix copy only, pin the two imports to our tested dependency version:
+
+```solidity
+import {ERC721} from "@openzeppelin/contracts@5.4.0/token/ERC721/ERC721.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts@5.4.0/utils/ReentrancyGuard.sol";
+```
+
+The repository imports resolve through the pinned npm dependency. These versioned Remix imports load the same OpenZeppelin release; do not use an unpinned latest release. All other source stays unchanged.
+
+4. In Solidity Compiler select **0.8.30**. Under advanced settings enable optimization with **200 runs**, select EVM **shanghai**, and leave **via IR disabled**.
+5. Compile Art42.sol and select **Art42**, rather than one of its imported contracts.
+
+## Deploy on public Sepolia
+
+1. In MetaMask select Ethereum Sepolia and obtain Sepolia test ETH if needed. Chain ID must be **11155111**.
+2. In Remix's Deploy & Run Transactions panel choose **Browser Extension / MetaMask** (older versions call this **Injected Provider - MetaMask**). Confirm the displayed network and account. A Remix VM or Sepolia fork is not a public Sepolia deployment.
+3. Leave **Value at 0 wei**. In the constructor's `metadataBaseURI_` string field enter:
+
+```text
+ipfs://bafybeia33nhwz2g4fut2iatgrsdzgbcg7pg5qh7ow7ry7gsp4aoq2s4ylu/
+```
+
+4. After all-file IPFS review, click **Deploy**, inspect the MetaMask transaction and sign. Deployment does not mint a token.
+5. Wait for confirmation. Save the contract address, deployment transaction hash, block number, deployer account, network, constructor argument and compiler settings in `deployment/sepolia-deployment.json`. Export the Remix workspace/compilation artifacts here for reproduction and source verification; preserve the versioned imports used in Remix.
+6. Verify source on Sepolia Etherscan with the matching compiler, optimizer, EVM version and constructor argument. Save the verification link with the deployment record.
+
+Do not redeploy just because the UI times out: first inspect the transaction hash in MetaMask or the Sepolia explorer.
+
+## Mint and inspect
+
+Expand Art42 under Deployed Contracts. Read `totalMinted()` (initially 0), `MAX_SUPPLY()` (10) and `isMinted(1)` (initially false). Call `mint(1)` with Value 0 and sign through MetaMask. After confirmation, `ownerOf(1)` must match the minting account, `isMinted(1)` must be true, and `tokenURI(1)` must return the base URI followed by `1.json`. Save the mint transaction and owner evidence. IDs are public; check availability before choosing an ID.
+
+The website supports minting and transfers. Set `ART42_CONTRACT_ADDRESS` in the repository root `.env` to the new contract address, then restart `npm start` and reload `/collection`. Keep the bonus address separate in `ART42_BONUS_CONTRACT_ADDRESS`. `npm run prepare:client` regenerates both ABIs and the public configuration from the pinned sources.
+
+## Local compilation and tests
+
+Keep `compile.mjs`: it supports local compilation and contract tests, independently of Remix.
 
 ```sh
 npm ci
@@ -8,29 +54,8 @@ npm run compile
 npm test
 ```
 
-`compile.mjs` writes `artifacts/Art42.json` (ignored): ABI, creation/runtime bytecode, solc version and compiler settings. Compilation uses pinned solc 0.8.30 and OpenZeppelin 5.4.0, Shanghai EVM, optimizer enabled with 200 runs.
+Official Remix reference: https://remix-ide.readthedocs.io/en/latest/run.html
 
-No public deployment script, wallet transaction, deployed address or explorer verification exists yet. Tests deploy only to a disposable in-memory chain. All ten artwork and metadata files must be finalized and independently retrievable on IPFS before a public deployment. Constructor input is the final metadata directory URI ending in `/`; token 1 resolves to `<base>1.json`. This URI cannot be changed later.
+## Separate on-chain bonus
 
-Next: frontend local-chain integration, followed by user-signed testnet deployment and recorded chain ID, address, constructor input, transaction receipt and compiler/source verification evidence.
-
-## Deploy through MetaMask on Sepolia
-
-Prepare the browser bundle from the pinned compiler and current IPFS record:
-
-```sh
-npm run prepare:deploy
-python3 -m http.server 8080 --directory website/dist
-```
-
-Open http://localhost:8080/deploy.html in a MetaMask-enabled browser. The page loads ethers locally; it never receives wallet secrets. Connect, select Ethereum Sepolia (chain 11155111), and estimate deployment. Fund the wallet with Sepolia test ETH through a faucet linked from https://ethereum.org/developers/docs/networks/#sepolia if needed. Do not buy or use mainnet ETH.
-
-Review all ten metadata links and their image references. Token 1's corrected JSON was confirmed by the user; independent all-file byte verification remains pending in `assets/ipfs-status.json`. The URI in the prepared artifact is fixed to the corrected metadata directory, not the superseded upload.
-
-Click Deploy and review/sign the transaction in MetaMask. The app rechecks chain/account, estimates gas and provides a buffer, then stores the broadcast hash in localStorage. It checks the receipt, recorded transaction payload, deployed bytecode existence, collection name and supply. The contract has no deployer privileges. Deployment does **not** mint an NFT.
-
-After confirmation download `sepolia-deployment.json` and put it in `deployment/`. If receipt lookup times out or the tab closes, use Check saved transaction before retrying; the app blocks new deployment while a saved hash is unresolved or confirmed. A pending, replaced or dropped transaction needs explicit inspection in the explorer/wallet. Local browser storage is recovery assistance, not the repository's final evidence.
-
-The page also provides `deployment/verification-input.json` for explorer Standard JSON Input source verification. Compiler is shown in the artifact, contract path is `code/Art42.sol:Art42`, constructor argument is the shown base URI. Source verification is separate from deployment.
-
-The generated browser artifact, local ethers dependency/license, and verification input are in `website/dist/deployment/`; regenerate them when contract source or configuration changes. No public transaction has been sent by preparing these files.
+The single-token bonus uses its own [deployment guide](bonus/README.md), [compiler](bonus/compile.mjs), and [Remix settings](bonus/remix-settings.json) under this required deployment folder. Its [public Sepolia deployment is verified](bonus/sepolia-deployment.json); minting and wallet display remain pending. Keep its address and evidence separate from the mandatory collection described above.

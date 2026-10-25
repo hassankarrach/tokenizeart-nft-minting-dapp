@@ -1,0 +1,18 @@
+{
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "contractAddress": "0xae475e3209c9de138a1911417f632a957712fe3a",
+  "tokenId": 6,
+  "minter": "0xe8Ef80B64D6111523c2C96485dcD1B7D847E3f9b",
+  "transactionHash": "0xc793ed58b2f5e80c9846fb01aec66e31313c580fc8b78b9ccf94da56a3430c7c",
+  "status": "success",
+  "blockNumber": 11982799,
+  "timestampUTC": "2026-10-24T09:05:36.000000Z",
+  "explorerTransaction": "https://eth-sepolia.blockscout.com/tx/0xc793ed58b2f5e80c9846fb01aec66e31313c580fc8b78b9ccf94da56a3430c7c",
+  "etherscanTransaction": "https://sepolia.etherscan.io/tx/0xc793ed58b2f5e80c9846fb01aec66e31313c580fc8b78b9ccf94da56a3430c7c",
+  "verificationSource": "Blockscout address transaction API: successful mint(6) from the reported account to Art42",
+  "mintTransferVerified": true,
+  "currentOwnerVerification": "Not independently read; minter is recorded from transaction, not asserted as current owner",
+  "evidence": "evidence/token-6-blockscout.json",
+  "websiteFlow": "User confirmed this mint was performed through the app with the second MetaMask account"
+}

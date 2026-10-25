@@ -1,47 +1,48 @@
-# TokenizeArt landing page
+# TokenizeArt frontend
 
-Buildless HTML, CSS and JavaScript. Home and collection explorer; no on-chain minting yet.
-
-Run locally from this directory:
+Buildless HTML/CSS/JavaScript with locally bundled ethers and MetaMask-signed transactions. Start from the repository root:
 
 ```sh
-python3 -m http.server 8080 --directory dist
+npm ci
+cp .env.example .env  # first setup only
+npm run prepare:client
+npm start
 ```
 
-Open http://localhost:8080. Connect Wallet requests account access through MetaMask (EIP-6963 with injected-provider fallback). It never requests signatures or transactions. Connection displays a shortened address; connecting from home opens the collection explorer. A browser with MetaMask is needed for the real connection flow.
+Open http://localhost:8080. `/collection` uses the ten-token Art42 deployment; `/bonus` uses Art42OnChain. Set their independent addresses in root `.env`, run `npm run configure:client`, and reload. Startup also regenerates public `dist/config.js`. See [application usage](../documentation/app-usage.md) for the complete workflow.
 
-Three duplicated artwork tracks loop vertically in alternating directions. Animation continues on hover; reduced-motion preferences disable animation. Continuous tracks use linear timing for a seamless speed at the loop boundary; card hover effects use easing.
+## Structure
 
-Fonts: Manrope for headlines and DM Sans for body text, loaded from Google Fonts with local sans-serif fallbacks. Art assets are copies of the collection drafts in ../assets/artworks/.
+- `dist/wallet.js`: MetaMask discovery, authorized account restoration/picker, and connected-page gate.
+- `dist/mint.js`: availability/ownership, mint and transfer review, signatures, pending receipt recovery, and per-contract activity.
+- `dist/nft-client.js`: separate contract adapters, compatibility checks, IPFS/HTTPS references, and embedded JSON/SVG decoding.
+- `dist/collection.js`: artwork selection, search/rarity filtering, card navigation, and entrance videos.
+- `dist/bonus.js`: live `artworkSVG()` preview before minting and embedded tokenURI artwork afterward.
+- `dist/collection-tabs.js`: Artwork, Ownership, and Activity tabs with keyboard navigation.
+- `scripts/prepare-client.mjs`: regenerate both ABIs from pinned Solidity sources and write public configuration.
+- `scripts/configure-client.mjs`: validate explicit public environment settings and generate `dist/config.js`.
+- `scripts/serve.mjs`: static development server, clean page routes, uncached responses, and video range requests.
 
-## Collection explorer
+A static host can use `/collection.html` and `/bonus.html` directly, or map clean routes to those files. Generate configuration before uploading `dist/`. The server never serves root `.env`.
 
-Open `/collection.html` to browse ten reviewed artwork drafts. Search by title or visual trait, filter by rarity, sort, and select an artwork to inspect its traits. Minting is explicitly disabled until a contract exists. No blockchain ownership or mint availability is inferred from the draft catalog.
+## Presentation
 
-A successful MetaMask connection from home opens the collection page. Direct visits can browse without a wallet. Wallet connection on the collection page stays there.
+The home gallery loops vertically; reduced motion disables movement. The collection uses a square left preview, right-side tabs, and a manually scrollable card strip below the tabs. Arrow navigation reveals an off-screen selection; clicking a card preserves the strip's position. Mobile stacks preview and details.
 
-Regenerate the public catalog after editing metadata:
+Selecting original tokens 1–4 starts their MP4 intro immediately. Metadata/account/availability updates change the underlying still without interrupting playback. Selecting the card again replays; selecting another artwork cancels. Reduced motion skips intros, and media errors fall back to the still. Different contract artwork does not inherit an original intro merely because it has the same ID.
+
+Minted images come from the configured contract's metadata. Unminted mandatory tokens show labelled catalog previews. The bonus preview comes from `artworkSVG()` and uses no bundled substitute. Carousel cutouts and videos are presentation assets and do not alter token metadata or original images.
+
+`dist/surface.css` applies static grain to the outer page background and a soft-light overlay to the left image/video preview. Inner panels remain clean; the overlay ignores pointer events and sits below labels/actions.
+
+To regenerate the bundled mandatory catalog after editing canonical local metadata:
 
 ```sh
-python3 scripts/sync-collection.py
+python3 website/scripts/sync-collection.py
 ```
 
-The canonical source remains `../assets/metadata/` and `../assets/collection.json`.
+This does not change published IPFS content or an immutable deployed contract. Fonts/icons retain their attribution under `dist/assets/`; ethers licensing is under `dist/vendor/`.
 
-The collection explorer uses a viewport-height showcase: active artwork left, metadata right, and a horizontal scroll-snap artwork strip below the details. Arrow buttons and native horizontal scrolling navigate the strip; selecting a card updates the active image and traits. On smaller screens, details scroll inside their column while the page stays within the viewport.
+## Validation
 
-## Layered left preview
-
-The featured artwork container displays the fixed `assets/scene-base.png` (a copy of root `base.png`) beneath a transparent cutout from `assets/characters/`. Selecting a card updates only the foreground and labels. The collectible card imagery and NFT metadata continue to use the full original artwork. Cutouts are preserved in `../assets/ui/characters/`; see `../assets/ui/README.md`.
-
-Idle breathing, swaying, rocking and action motions are CSS transforms of static PNGs. They pause in hidden tabs and respect reduced-motion preferences. Pointer movement adds subtle foreground parallax without moving the backdrop.
-
-Exception: token 6 retains the original full image by user preference after the image tool rejected its extraction. All other tokens use transparent PNG cutouts.
-
-Preview update: character cutouts are used only during the slide/blur switch. Once it finishes, the original merged artwork is shown to preserve its authored shadows. Idle animation and pointer parallax are disabled.
-
-Current presentation: the left preview slides/blurs between full merged artwork images, with no base or cutout layers. Layering is now used in the carousel cards: a clipped campus backdrop and an overflowing transparent character, with hover translation and selected scaling/frame/plinth colors. Token 6 keeps its original full image. Card images are display-only and do not alter NFT metadata.
-
-Token 1 video prototype: root `1.mp4` is encoded to `assets/video/character-01-intro.mp4` (H.264, yuv420p, CRF 23, faststart, no audio). Selecting token 1 plays once, then reveals the full merged artwork. Selecting it again replays; changing selection stops/removes playback. Errors fall back to the still image. Reduced-motion preference skips playback. The source video is unchanged.
-
-Sepolia deployment page: `/deploy.html`. Run `npm run prepare:deploy` from the repository root to regenerate its compiled artifact and explorer verification input. Connect/estimate are read-only wallet operations; Deploy asks MetaMask to sign. Receipt and record download are built in. See `../deployment/README.md`.
+Run `npm run test:ui` from the repository root. Mocked checks cover both contract profiles, exact mint arguments, review without broadcast, selected signer, account/network/owner guards, rejection and pending recovery, metadata failures, and separate histories. Desktop/mobile browser checks also exercised fresh local deployments and actual intro playback. Read-only public checks rendered the current bonus SVG and token #6's IPFS artwork; public writes still require the user in MetaMask.

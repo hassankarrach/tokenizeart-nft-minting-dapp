@@ -1,0 +1,27 @@
+/* Grain on the outer page and artwork preview; the inner UI stays clean. */
+:root{
+ --surface-texture:url('assets/textures/black-grain.svg');
+}
+body{
+ background-color:#070807;
+ background-image:var(--surface-texture),radial-gradient(ellipse at 20% 0,#20231d80,transparent 65%);
+ background-size:512px 512px,auto;
+ background-repeat:repeat,no-repeat;
+}
+.showcase{background-image:none}
+.featured::after{
+ content:'';
+ position:absolute;
+ inset:0;
+ z-index:3;
+ border-radius:inherit;
+ pointer-events:none;
+ background-image:var(--surface-texture);
+ background-size:256px 256px;
+ opacity:.8;
+ mix-blend-mode:soft-light;
+}
+@media(forced-colors:active){
+ body{background-image:none}
+ .featured::after{display:none}
+}

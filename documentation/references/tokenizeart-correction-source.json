@@ -1,0 +1,14 @@
+{
+  "pageURL": "https://www.42evalhub.com/spec/tokenizeart",
+  "contentURL": "https://www.42evalhub.com/data/specs/TokenizeArt.html",
+  "retrievedDateUTC": "2026-10-24",
+  "pageReportedLastUpdate": "08.2026",
+  "sourceType": "42 EvalHub community mirror; compare against the actual campus evaluation sheet before defense",
+  "retrieval": "Readable text extracted from the public correction HTML with Python HTMLParser; scripts/styles excluded. The redundant HTML copy is not retained.",
+  "files": {
+    "tokenizeart-correction-42evalhub.txt": {
+      "sha256": "abb36011cb3d98aac45b5e46a1ebbe2880de2b87bbe83ec8526a3d3b0a5c151c",
+      "bytes": 6789
+    }
+  }
+}

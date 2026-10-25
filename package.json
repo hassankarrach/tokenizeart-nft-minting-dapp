@@ -8,8 +8,13 @@
   },
   "scripts": {
     "compile": "node deployment/compile.mjs",
+    "compile:bonus": "node deployment/bonus/compile.mjs",
     "test": "node --test --test-isolation=none --test-concurrency=1 code/test/art42.test.mjs",
-    "prepare:deploy": "node deployment/prepare-browser.mjs"
+    "test:bonus": "node --test --test-isolation=none --test-concurrency=1 code/bonus/test/art42-onchain.test.mjs",
+    "test:ui": "node code/test/mint-ui.test.cjs && node code/test/wallet-ui.test.cjs && node code/test/client-config.test.mjs",
+    "prepare:client": "node website/scripts/prepare-client.mjs",
+    "start": "node website/scripts/serve.mjs",
+    "configure:client": "node website/scripts/configure-client.mjs"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.4.0"

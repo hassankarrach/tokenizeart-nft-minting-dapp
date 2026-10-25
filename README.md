@@ -1,36 +1,54 @@
 # TokenizeArt — NFT Minting DApp
 
-An ERC-721 NFT project exploring original artwork, IPFS storage, verifiable ownership, and a planned wallet-connected minting interface.
+An Ethereum Sepolia ERC-721 project by **hkarrach**, with ten original **42** artworks on IPFS and a separate one-token bonus edition whose complete JSON and SVG are on-chain. The website supports MetaMask account selection, mint review, ownership, metadata display, transfers, and transaction records.
 
-A ten-piece, choose-your-token collection is in development. Ten artwork/metadata drafts and a local browsing interface exist. `code/Art42.sol` implements public free ERC-721 minting for IDs 1–10, using a fixed IPFS metadata directory. Artist: **hkarrach**. Branded images and corrected metadata have been uploaded to IPFS; see [storage status](assets/ipfs-status.json). A local MetaMask deployment page is ready at `/deploy.html`. There is no public contract deployment or mint yet.
+| Edition | Supply | Sepolia contract | Interface |
+| --- | --- | --- | --- |
+| Mandatory collection | IDs 1–10 | [`0xae475e3209c9de138a1911417f632a957712fe3a`](https://sepolia.etherscan.io/address/0xae475e3209c9de138a1911417f632a957712fe3a) | `/collection`, `mint(tokenId)` |
+| On-chain bonus | ID 1 | [`0xc4ce85c6b21219755ccee38b948084cf92314cfd`](https://sepolia.etherscan.io/address/0xc4ce85c6b21219755ccee38b948084cf92314cfd) | `/bonus`, `mint()` |
 
-## Local contract development
+The mandatory collection has confirmed public mint evidence, including [token #6](mint/sepolia-mint-token-6.json), and user-confirmed MetaMask artwork display through the [local gateway](documentation/local-nft-gateway.md). The [bonus deployment](deployment/bonus/sepolia-deployment.json) and exact runtime match are verified; its public mint and wallet display have not yet been recorded. Mint recipients are historical evidence: read `ownerOf` for current ownership.
 
-Use Node 24 (`.nvmrc`):
+## Run locally
+
+Use Node **24** (`.nvmrc`) and npm. Python 3 is used for IPFS preparation, the optional local gateway, and the bonus decoder.
 
 ```sh
 npm ci
-npm run compile
-npm test
-npm run prepare:deploy
+cp .env.example .env
+npm run prepare:client
+npm start
 ```
 
-See [code/README.md](code/README.md) for contract policy, security behavior and tooling. The website remains a local preview with minting disabled. Start it with `python3 -m http.server 8080 --directory website/dist` and open http://localhost:8080.
+Copy `.env.example` only on first setup. Open http://localhost:8080 in Brave or another browser with MetaMask, connect an account, and use **Ethereum Sepolia**, chain ID **11155111**. Minting is free; transactions consume test ETH for gas. All public writes require your wallet confirmation.
 
-## Repository
+For a fresh deployment, set `ART42_CONTRACT_ADDRESS` and/or `ART42_BONUS_CONTRACT_ADDRESS` in root `.env`, run `npm run configure:client`, and reload the browser. Use contract addresses, not transaction hashes. The pages support the two project interfaces; they are not a universal NFT contract adapter. No wallet secrets belong in configuration.
 
-- [PLAN.md](PLAN.md): decisions, phases, acceptance checks, risks, and next steps.
-- [Subject](documentation/subject-v1.00.txt): full user-provided text; embedded PDF illustration is unavailable in this extraction.
-- [Requirements](documentation/requirements.md): subject-to-deliverable checklist.
-- `code/`: Solidity source and behavior tests.
-- `deployment/`: future compilation, deployment, verification, and public records.
-- `mint/`: future mint/read/transfer instructions and tools.
-- `assets/`: artwork drafts, metadata, and collection inventory.
-- `documentation/`: usage, architecture, security, and defense guides.
-- [IPFS upload guide](documentation/storage.md): prepare the ten branded images, publish the image directory, then publish metadata.
+## Verify
 
-## Working rules
+```sh
+npm run compile
+npm test
+npm run compile:bonus
+npm run test:bonus
+npm run test:ui
+```
 
-Use test networks and test funds. Wallet signing remains with the user. Never commit credentials, private keys, recovery phrases, dependencies, or build artifacts. This GitHub repository is the working copy; school submission is a separate action.
+Contract tests use a local Ganache chain and spend no public ETH. Frontend tests cover account/network guards, mint and transfer review, exact mint arguments, metadata decoding, and separate contract histories.
 
-Completion requires public deployment **and minting**, distributed image availability, display, owner verification, and complete documentation.
+## Project layout and guides
+
+- [`code/`](code/README.md): Solidity contracts, policy/security explanation, and tests.
+- [`deployment/`](deployment/README.md): compiler tools, Remix settings, and public deployment records.
+- [`mint/`](mint/README.md): mint/transfer instructions and transaction evidence.
+- [`assets/`](assets/README.md): original artwork, metadata, collection inventory, and storage preparation.
+- [`website/`](website/README.md): frontend structure and presentation behavior.
+- [`documentation/`](documentation/README.md): application usage, IPFS, gateway setup, bonus overview, and requirements.
+
+## Technology choices
+
+Ethereum's EVM and ERC-721 provide standard NFT ownership, approvals, and transfers. Sepolia makes deployment and demonstration possible with test funds. Solidity and pinned OpenZeppelin contracts keep the implementation readable and reproducible; Remix supports inspection and wallet-signed deployment during correction.
+
+IPFS content addresses preserve the original PNGs without storing large images on-chain. The mandatory contract fixes its metadata URI and has no administrator, setter, or upgrade mechanism; continued image availability requires pinning. The separate bonus uses a compact SVG so both artwork and metadata can be reconstructed from contract calls alone. It does not move the original PNG collection on-chain.
+
+The frontend uses buildless HTML/CSS/JavaScript, ethers, and MetaMask. Connecting exposes authorized addresses but is not a signed login. The contract enforces ownership and transfer authorization. Keep private keys, recovery phrases, local certificates, dependencies, and generated artifacts out of Git. GitHub publication is separate from school submission.
