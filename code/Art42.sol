@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.30;
 
-import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import {ERC721} from "@openzeppelin/contracts@5.4.0/token/ERC721/ERC721.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts@5.4.0/utils/ReentrancyGuard.sol";
 
 /// @title Art42 — ten individually selectable TokenizeArt collectibles.
 /// @notice Minting is public and free; callers still pay network gas.
@@ -42,16 +42,13 @@ contract Art42 is ERC721, ReentrancyGuard {
         _validateTokenId(tokenId);
         return _ownerOf(tokenId) != address(0);
     }
-
     /// @notice URI of a minted token's immutable metadata file.
     function tokenURI(uint256 tokenId) public view override returns (string memory) {
         return string.concat(super.tokenURI(tokenId), ".json");
     }
-
     function _baseURI() internal view override returns (string memory) {
         return _metadataBaseURI;
     }
-
     function _validateTokenId(uint256 tokenId) private pure {
         if (tokenId == 0 || tokenId > MAX_SUPPLY) revert InvalidTokenId(tokenId);
     }

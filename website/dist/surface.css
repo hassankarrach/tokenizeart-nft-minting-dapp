@@ -25,3 +25,26 @@ body{
  body{background-image:none}
  .featured::after{display:none}
 }
+
+/* Shared primary actions across home, collection, and bonus. */
+.connect,.wallet-button,.featured-frame .image-mint{
+ border:1px solid #dce648;
+ border-radius:14px;
+ background:#dce648;
+ color:#202714;
+ font-family:Manrope,sans-serif;
+ font-size:13px;
+ font-weight:800;
+ letter-spacing:.045em;
+ text-transform:uppercase;
+ text-shadow:none;
+ box-shadow:none;
+ transition:background .2s ease,transform .2s ease;
+}
+.connect:hover,.wallet-button:hover,.featured-frame .image-mint:enabled:hover{
+ background:#e8f16a;
+ box-shadow:none;
+ filter:none;
+}
+.featured-frame .image-mint:enabled:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.connect,.wallet-button,.featured-frame .image-mint{transition:none}.featured-frame .image-mint:enabled:hover{transform:none}}

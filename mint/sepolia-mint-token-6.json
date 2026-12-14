@@ -13,6 +13,5 @@
   "verificationSource": "Blockscout address transaction API: successful mint(6) from the reported account to Art42",
   "mintTransferVerified": true,
   "currentOwnerVerification": "Not independently read; minter is recorded from transaction, not asserted as current owner",
-  "evidence": "evidence/token-6-blockscout.json",
   "websiteFlow": "User confirmed this mint was performed through the app with the second MetaMask account"
 }

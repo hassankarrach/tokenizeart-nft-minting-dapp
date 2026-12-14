@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.30;
 
-// Versioned imports work directly in Remix. compile.mjs resolves the same
-// OpenZeppelin 5.4.0 files via deployment/bonus/compile.mjs and the pinned npm dependency.
+// Versioned imports work directly in Remix.
 import {ERC721} from "@openzeppelin/contracts@5.4.0/token/ERC721/ERC721.sol";
 import {Base64} from "@openzeppelin/contracts@5.4.0/utils/Base64.sol";
 

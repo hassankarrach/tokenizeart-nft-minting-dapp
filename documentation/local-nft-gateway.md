@@ -28,10 +28,10 @@ Continue after `PASS`. Install [mkcert](https://github.com/FiloSottile/mkcert#in
 mkdir -p .tools/nft-gateway/ca
 TRUST_STORES=nss CAROOT="$PWD/.tools/nft-gateway/ca" mkcert -install
 CAROOT="$PWD/.tools/nft-gateway/ca" mkcert -cert-file .tools/nft-gateway/cert.pem -key-file .tools/nft-gateway/key.pem localhost '*.ipfs.localhost' 127.0.0.1 ::1
-python3 documentation/local-nft-gateway.py
+npm start
 ```
 
-The current workspace also has mkcert at `.tools/nft-gateway/mkcert`; substitute that path if needed. In this setup the IDE's Flatpak runtime supplied `certutil` when the normal terminal did not. The CA fingerprint was checked in the user's `~/.pki/nssdb`. Restart Brave fully after installing trust. Certificate keys and `.tools/` stay outside Git.
+`npm start` runs both the website on port 8080 and the HTTPS NFT gateway on port 9443. It starts the website alone with a warning when the local certificate or key is absent. Stop both with Ctrl+C. On macOS, `mkcert -install` may require an administrator password to add its CA to the system trust store; creating the certificate alone does not establish browser trust. Restart the browser after installing trust. Certificate keys and `.tools/` stay outside Git.
 
 ## Verify the exact URLs
 

@@ -5,6 +5,7 @@
 - [MetaMask gateway](local-nft-gateway.md): confirmed local workaround and exact HTTPS setup.
 - [On-chain bonus](bonus.md): storage design, contract behavior, deployment status, and demonstration.
 - [Requirements and evidence](requirements.md): current mandatory/bonus evidence and remaining correction checks.
+- [Learning session: safe mint and callbacks](learning-session.md): receiver callbacks, reentrancy protection, and ownership changes during mint.
 - [Subject v1.00](subject-v1.00.txt): original supplied text; illustrations are absent from the extraction.
 - [Saved correction sheet](references/tokenizeart-correction-42evalhub.txt) and [provenance](references/tokenizeart-correction-source.json): community mirror for preparation; compare with the actual campus sheet.
 

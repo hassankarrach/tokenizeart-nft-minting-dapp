@@ -11,7 +11,6 @@ const nextArtwork=document.querySelector('#next-artwork');
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const trait = (item,key) => item.attributes.find(a=>a.trait_type===key)?.value || 'None';
 const title = item => item.name.replace(/^42 — /,'').replace(/ #\d+$/,'');
-const badge = item => `<span class="badge ${trait(item,'Rarity').toLowerCase()}">${escapeHtml(trait(item,'Rarity'))}</span>`;
 let sceneRequest = 0;
 const preloadSceneImage=source=>new Promise((resolve,reject)=>{
  const image=new Image();image.onload=()=>resolve(source);image.onerror=reject;image.src=source;
@@ -19,7 +18,7 @@ const preloadSceneImage=source=>new Promise((resolve,reject)=>{
 // These entrance clips belong to the original collection images. A different
 // contract image must never inherit a clip just because it uses the same ID.
 function introVideoFor(item){
- if(![1,2,3,4].includes(item.token_id))return null;
+ if(![1,2,4].includes(item.token_id))return null;
  const original=`ipfs://bafybeigubjamznw3cys7nnwrq5sclsxo73n6im3vf6ax4lwpkambolapju/images/${item.token_id}.png`;
  if(item.live && item.image!==window.art42NFT.resourceURL(original,true))return null;
  return `assets/video/character-${String(item.token_id).padStart(2,'0')}-intro.mp4`;
@@ -87,16 +86,16 @@ function selectArtwork(id){
  document.querySelector('#artwork-source').textContent=item.live?'Live artwork from the selected contract’s tokenURI':'Catalog preview · checking on-chain ownership…';
  window.selectedTokenId=id;window.dispatchEvent(new Event("artwork:change"));
  if(!featured.querySelector('.artwork-slide')){
-  featured.innerHTML=`<img class="artwork-slide" alt=""><div class="image-top"><span>TOKENIZEART ORIGINALS</span><span class="scene-token"></span></div><div class="image-bottom"><span class="scene-rarity"></span><button class="image-mint" type="button" disabled title="Checking Sepolia availability">Mint ${uiIcon}</button></div>`;
+  featured.innerHTML=`<img class="artwork-slide" alt=""><div class="image-top"><span>TOKENIZEART ORIGINALS</span><span class="scene-token"></span></div><span class="scene-rarity"></span><div class="image-bottom"><button class="image-mint" type="button" disabled title="Checking Sepolia availability">Mint ${uiIcon}</button></div>`;
  }
  void updateSceneCharacter(item,{playIntro:true});
  featured.querySelector('.scene-token').textContent=`#${String(id).padStart(2,'0')} / 10`;
- featured.querySelector('.scene-rarity').innerHTML=badge(item);
+ featured.querySelector('.scene-rarity').textContent=trait(item,'Rarity');
 
  document.querySelector('#artwork-heading').innerHTML=`<div class="detail-top"><span>THE COLLECTION / #${String(id).padStart(2,'0')}</span></div><h1>${escapeHtml(title(item))}<span class="title-number"> #${String(id).padStart(2,'0')}</span></h1>`;
  details.innerHTML=`<p class="description">${escapeHtml(item.description.split(' Part of TokenizeArt')[0])}</p><div class="traits">${['Expression','Outfit','Accessory','Background'].map(key=>`<div><small>${key}</small><span>${escapeHtml(trait(item,key))}</span></div>`).join('')}</div>`;
  updateArtworkNavigation();
- document.querySelectorAll('.card').forEach(card=>{const active=Number(card.dataset.id)===id;card.classList.toggle('selected',active);const b=card.querySelector('.select-art');b.innerHTML=(active?'Selected':'Select artwork')+uiIcon;b.setAttribute('aria-pressed',String(active));});
+ document.querySelectorAll('.card').forEach(card=>{const active=Number(card.dataset.id)===id;card.classList.toggle('selected',active);card.querySelector('.image-button').setAttribute('aria-pressed',String(active));});
 
 }
 function render(){
@@ -105,7 +104,7 @@ function render(){
  items.sort((a,b)=>a.token_id-b.token_id);
  visibleIds=items.map(item=>item.token_id);updateArtworkNavigation();
  document.querySelector('#result-count').textContent=`${items.length} artwork${items.length===1?'':'s'}`;
- grid.innerHTML=items.map(item=>`<article class="card collectible-card ${item.token_id===selectedId?'selected':''}" data-id="${item.token_id}" style="--pop-x:${[-14,16,-17,15,-15,0,18,-16,17,-18][item.token_id-1]}px;--pop-y:${[-15,13,-13,-16,14,0,14,-14,-15,13][item.token_id-1]}px;--pop-rotate:${[-2,2,-2.5,2,-1.5,0,2.5,-2,2,-2.5][item.token_id-1]}deg;--card-accent:${({Common:'#d8c487',Uncommon:'#6ed7bf',Rare:'#c595e9',Legendary:'#73c8ee'})[trait(item,'Rarity')]}"><button class="image-button" data-select="${item.token_id}" aria-label="View ${escapeHtml(title(item))}"><span class="card-window"><img class="card-backdrop" src="${item.token_id===6 || item.live?escapeHtml(item.image):'assets/scene-base.png'}" alt="${item.token_id===6 || item.live?escapeHtml(title(item)):''}" loading="lazy"></span>${item.token_id===6 || item.live?'':`<img class="card-character" src="assets/characters/character-${String(item.token_id).padStart(2,'0')}-cutout.png" alt="${escapeHtml(title(item))}" loading="lazy">`}<span class="card-topline"><span>42 ORIGINALS</span><span>#${String(item.token_id).padStart(2,'0')}</span></span><span class="card-rarity">${escapeHtml(trait(item,'Rarity'))}</span></button><div class="card-body"><svg class="card-plinth" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="plinth-${item.token_id}" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#303432"/><stop offset="0.55" stop-color="#101411"/><stop offset="1" stop-color="#020403"/></linearGradient></defs><path d="M1 2 L20 20 H136 L153 37 V57 L171 76 H278 L299 56 V108 L288 119 H12 L1 108 Z" fill="url(#plinth-${item.token_id})"/><path d="M1 2 L20 20 H136 L153 37 V57 L171 76 H278 L299 56" fill="none" stroke="#dce5d5" stroke-opacity=".65" stroke-width="1.5"/><path d="M1 2 V108 L12 119 H288 L299 108 V56 M12 116 H288" fill="none" stroke="#5d685e" stroke-opacity=".6" stroke-width="1"/></svg><div class="plinth-title"><h3>${escapeHtml(title(item))}</h3></div><div class="card-bottom"><span class="card-micro">TOKENIZEART<br>ONE OF TEN </span><button class="select-art" data-select="${item.token_id}" aria-pressed="${item.token_id===selectedId}">${item.token_id===selectedId?'Selected':'Select artwork'}${uiIcon}</button></div></div></article>`).join('');
+ grid.innerHTML=items.map(item=>`<article class="card collectible-card ${item.token_id===selectedId?'selected':''}" data-id="${item.token_id}" style="--card-accent:${({Common:'#d8c487',Uncommon:'#6ed7bf',Rare:'#c595e9',Legendary:'#73c8ee'})[trait(item,'Rarity')]}"><button class="image-button" data-select="${item.token_id}" aria-label="View ${escapeHtml(title(item))}" aria-pressed="${item.token_id===selectedId}"><span class="card-window"><img class="card-artwork" src="${escapeHtml(item.image)}" alt="${escapeHtml(title(item))}" loading="lazy"></span><span class="card-topline"><span>42 ORIGINALS</span><span>#${String(item.token_id).padStart(2,'0')}</span></span></button><div class="card-body"><svg class="card-plinth" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="plinth-${item.token_id}" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#303432"/><stop offset="0.55" stop-color="#101411"/><stop offset="1" stop-color="#020403"/></linearGradient></defs><path d="M1 2 L20 20 H136 L153 37 V57 L171 76 H278 L299 56 V108 L288 119 H12 L1 108 Z" fill="url(#plinth-${item.token_id})"/><path d="M1 2 L20 20 H136 L153 37 V57 L171 76 H278 L299 56" fill="none" stroke="#dce5d5" stroke-opacity=".65" stroke-width="1.5"/><path d="M1 2 V108 L12 119 H288 L299 108 V56 M12 116 H288" fill="none" stroke="#5d685e" stroke-opacity=".6" stroke-width="1"/></svg><div class="plinth-title"><h3>${escapeHtml(title(item))}</h3></div><div class="card-bottom"><span class="card-rarity">${escapeHtml(trait(item,'Rarity'))}</span></div></div></article>`).join('');
  if(!items.length)grid.innerHTML='<p class="empty">No characters match. Try another search or rarity.</p>';
 }
 function updateArtworkNavigation(){

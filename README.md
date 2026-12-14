@@ -11,44 +11,36 @@ The mandatory collection has confirmed public mint evidence, including [token #6
 
 ## Run locally
 
-Use Node **24** (`.nvmrc`) and npm. Python 3 is used for IPFS preparation, the optional local gateway, and the bonus decoder.
+Use Node **24** (`.nvmrc`) and npm. Python 3 is used for the optional local NFT gateway.
 
 ```sh
 npm ci
 cp .env.example .env
-npm run prepare:client
+npm run configure:client
 npm start
 ```
 
 Copy `.env.example` only on first setup. Open http://localhost:8080 in Brave or another browser with MetaMask, connect an account, and use **Ethereum Sepolia**, chain ID **11155111**. Minting is free; transactions consume test ETH for gas. All public writes require your wallet confirmation.
 
-For a fresh deployment, set `ART42_CONTRACT_ADDRESS` and/or `ART42_BONUS_CONTRACT_ADDRESS` in root `.env`, run `npm run configure:client`, and reload the browser. Use contract addresses, not transaction hashes. The pages support the two project interfaces; they are not a universal NFT contract adapter. No wallet secrets belong in configuration.
+For a fresh deployment, set `ART42_CONTRACT_ADDRESS` and/or `ART42_BONUS_CONTRACT_ADDRESS` in root `.env`, then restart `npm start`. Use contract addresses, not transaction hashes. The pages support the two project interfaces; they are not a universal NFT contract adapter. No wallet secrets belong in configuration.
 
 ## Verify
 
-```sh
-npm run compile
-npm test
-npm run compile:bonus
-npm run test:bonus
-npm run test:ui
-```
-
-Contract tests use a local Ganache chain and spend no public ETH. Frontend tests cover account/network guards, mint and transfer review, exact mint arguments, metadata decoding, and separate contract histories.
+Compile and deploy the contracts in Remix using the settings in `deployment/`. Demonstrate live minting, ownership, and metadata with the deployed contracts during evaluation.
 
 ## Project layout and guides
 
-- [`code/`](code/README.md): Solidity contracts, policy/security explanation, and tests.
-- [`deployment/`](deployment/README.md): compiler tools, Remix settings, and public deployment records.
+- [`code/`](code/README.md): Solidity contracts and policy/security explanation.
+- [`deployment/`](deployment/README.md): Remix deployment instructions, settings, and public deployment records.
 - [`mint/`](mint/README.md): mint/transfer instructions and transaction evidence.
-- [`assets/`](assets/README.md): original artwork, metadata, collection inventory, and storage preparation.
+- [`website/dist/assets/`](website/dist/assets/): artwork and presentation files used by the frontend.
 - [`website/`](website/README.md): frontend structure and presentation behavior.
 - [`documentation/`](documentation/README.md): application usage, IPFS, gateway setup, bonus overview, and requirements.
 
 ## Technology choices
 
-Ethereum's EVM and ERC-721 provide standard NFT ownership, approvals, and transfers. Sepolia makes deployment and demonstration possible with test funds. Solidity and pinned OpenZeppelin contracts keep the implementation readable and reproducible; Remix supports inspection and wallet-signed deployment during correction.
+Ethereum's EVM and ERC-721 provide standard NFT ownership, approvals, and transfers. Sepolia makes deployment and demonstration possible with test funds. Solidity and version-pinned OpenZeppelin imports keep the implementation readable and reproducible. Remix is used to compile and deploy with MetaMask.
 
 IPFS content addresses preserve the original PNGs without storing large images on-chain. The mandatory contract fixes its metadata URI and has no administrator, setter, or upgrade mechanism; continued image availability requires pinning. The separate bonus uses a compact SVG so both artwork and metadata can be reconstructed from contract calls alone. It does not move the original PNG collection on-chain.
 
-The frontend uses buildless HTML/CSS/JavaScript, ethers, and MetaMask. Connecting exposes authorized addresses but is not a signed login. The contract enforces ownership and transfer authorization. Keep private keys, recovery phrases, local certificates, dependencies, and generated artifacts out of Git. GitHub publication is separate from school submission.
+The frontend uses HTML, CSS, JavaScript, ethers, and MetaMask. Connecting exposes authorized addresses but is not a signed login. The contract enforces ownership and transfer authorization. Keep private keys, recovery phrases, local certificates, dependencies, and generated artifacts out of Git. GitHub publication is separate from school submission.

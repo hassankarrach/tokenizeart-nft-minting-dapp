@@ -4,17 +4,6 @@ This deploys [`code/bonus/Art42OnChain.sol`](../../code/bonus/Art42OnChain.sol) 
 
 Public Sepolia deployment succeeded on October 25, 2026 at **`0xc4ce85c6b21219755ccee38b948084cf92314cfd`**. [Deployment record](sepolia-deployment.json) includes matching successful receipts from two public RPCs and an exact match between deployed runtime bytecode and the local compiled artifact. `totalMinted()` was `0` when checked; minting and wallet display are next.
 
-## Local preparation
-
-From the repository root, using Node 24 and installed dependencies:
-
-```sh
-npm run compile:bonus
-npm run test:bonus
-```
-
-Use `npm ci` first for a fresh checkout. In the current workspace, `export PATH="$PWD/.tools/bin:$PATH"` enables the downloaded Node runtime if needed. Artifacts and the complete standard JSON verification input are generated under ignored `artifacts/bonus/`.
-
 ## Remix compilation
 
 1. Open https://remix.ethereum.org.
@@ -22,7 +11,7 @@ Use `npm ci` first for a fresh checkout. In the current workspace, `export PATH=
 3. In Solidity Compiler choose **0.8.30**. In advanced settings choose **EVM shanghai**, enable **optimization / 200 runs**, and leave **via IR disabled**.
 4. Compile and select **Art42OnChain**, not one of the imported contracts.
 
-These settings are also saved in [remix-settings.json](remix-settings.json). The generated standard JSON input uses the same source path and settings for source verification.
+These settings are also saved in [remix-settings.json](remix-settings.json).
 
 ## Public deployment
 

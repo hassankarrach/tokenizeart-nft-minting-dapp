@@ -56,9 +56,8 @@ def retrieve(cid, path):
                 or '42' not in data.get('name', '')):
             raise ValueError('Upstream response does not match the expected NFT metadata.')
     else:
-        catalog = json.loads((ROOT / 'assets/collection.json').read_text())
-        expected_hash = next(item['artwork_sha256'] for item in catalog['items']
-                             if item['token_id'] == token_id)
+        original = ROOT / 'website/dist/assets' / f'character-{token_id:02d}-branded.png'
+        expected_hash = hashlib.sha256(original.read_bytes()).hexdigest()
         if not body.startswith(b'\x89PNG\r\n\x1a\n') or hashlib.sha256(body).hexdigest() != expected_hash:
             raise ValueError('Upstream image does not match the original artwork SHA-256.')
     with _lock:

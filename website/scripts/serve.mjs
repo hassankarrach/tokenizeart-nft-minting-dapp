@@ -1,13 +1,29 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import {spawn} from 'node:child_process';
 import {configureClient,root} from './configure-client.mjs';
 
 const deployments=configureClient();
 const directory=path.join(root,'website/dist');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.mp4':'video/mp4','.woff2':'font/woff2','.ico':'image/x-icon'};
 const port=Number(process.env.PORT || 8080);
+const gatewayPort=Number(process.env.NFT_GATEWAY_PORT || 9443);
 if(!Number.isInteger(port) || port<0 || port>65535)throw Error('PORT must be between 0 and 65535.');
+if(!Number.isInteger(gatewayPort) || gatewayPort<1 || gatewayPort>65535)throw Error('NFT_GATEWAY_PORT must be between 1 and 65535.');
+const gatewayCert=path.join(root,'.tools/nft-gateway/cert.pem');
+const gatewayKey=path.join(root,'.tools/nft-gateway/key.pem');
+let gateway;
+function startGateway(){
+ if(!fs.existsSync(gatewayCert) || !fs.existsSync(gatewayKey)){
+  console.warn('NFT gateway skipped: local HTTPS certificate is missing. See documentation/local-nft-gateway.md.');
+  return;
+ }
+ gateway=spawn('python3',[path.join(root,'documentation/local-nft-gateway.py'),'--cert',gatewayCert,'--key',gatewayKey,'--port',String(gatewayPort)],{cwd:root,stdio:'inherit'});
+ gateway.on('error',error=>console.error(`NFT gateway could not start: ${error.message}`));
+ gateway.on('exit',(code,signal)=>{if(code && !signal)console.error(`NFT gateway exited with code ${code}.`);gateway=null;});
+}
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>{gateway?.kill(signal);server.close();});
 const server=http.createServer((request,response)=>{
  if(!['GET','HEAD'].includes(request.method)){response.writeHead(405,{Allow:'GET, HEAD'}).end();return;}
  let route;try{route=decodeURIComponent(new URL(request.url,'http://localhost').pathname);}catch{response.writeHead(400).end();return;}
@@ -38,4 +54,5 @@ server.on('error',error=>{console.error(error.code==='EADDRINUSE'?`Port ${port} 
 server.listen(port,'0.0.0.0',()=>{
  console.log(`TokenizeArt: http://localhost:${server.address().port}`);
  for(const [route,config] of Object.entries(deployments))console.log(`/${route} → ${config.contractAddress}`);
+ startGateway();
 });

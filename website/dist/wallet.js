@@ -8,11 +8,6 @@
  const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  let provider, accounts=[], generation=0, connecting=false, navigating=false;
  let preferred;try{preferred=localStorage.getItem(preferenceKey);}catch{}
- const overlay=document.createElement('div');overlay.className='page-loader';
- overlay.setAttribute('role','status');overlay.setAttribute('aria-live','polite');
- overlay.innerHTML='<div class="loader-mark">42</div><span class="loader-caption">Opening your collection…</span><span class="loader-track"><i></i></span>';
- document.body.append(overlay);
- if(gated)overlay.classList.add('is-visible');
  const dialog=document.createElement('dialog');dialog.className='wallet-picker';
  dialog.setAttribute('aria-labelledby','wallet-picker-title');
  dialog.innerHTML='<div class="wallet-picker-heading"><div><p>YOUR WALLET. YOUR COLLECTION.</p><h2 id="wallet-picker-title">MetaMask accounts</h2></div><button class="wallet-close" type="button" aria-label="Close account picker">×</button></div><p class="wallet-picker-note">Choose an account to use for minting.</p><div class="wallet-options"></div><p class="wallet-empty">No accounts connected yet.</p><button class="manage-accounts" type="button">Manage accounts in MetaMask ↗</button>';
@@ -23,9 +18,7 @@
  dialog.querySelector('.manage-accounts').addEventListener('click',()=>void connect(true));
  async function navigate(url){
   if(navigating)return;navigating=true;
-  overlay.querySelector('.loader-caption').textContent=url==='collection.html'?'Opening your collection…':'Returning home…';
-  overlay.classList.add('is-visible');document.body.classList.add('page-leaving');
-  await sleep(1100);location.assign(url);
+  location.assign(url);
  }
  function updateAccounts(next,followWallet=false){
   accounts=next || [];
@@ -48,7 +41,7 @@
    try{
     const next=await current.request({method:'eth_accounts'});
     if(request!==generation)return;
-    if(next.length){updateAccounts(next);if(gated){await sleep(650);if(request===generation && !navigating){overlay.classList.remove('is-visible');document.documentElement.classList.remove('wallet-guard');}}return;}
+    if(next.length){updateAccounts(next);if(gated && request===generation && !navigating)document.documentElement.classList.remove('wallet-guard');return;}
    }catch{/* Retry delayed wallet permission hydration without a prompt. */}
   }
   if(request===generation)updateAccounts([]);
@@ -109,8 +102,7 @@
  window.addEventListener('ethereum#initialized',discover,{once:true});
  window.addEventListener('pageshow',()=>{
   navigating=false;document.body.classList.remove('page-leaving');
-  if(!gated)overlay.classList.remove('is-visible');
-  else{overlay.classList.add('is-visible');document.documentElement.classList.add('wallet-guard');}
+  if(gated)document.documentElement.classList.add('wallet-guard');
   discover();void restoreAccount();
  });
  if(gated)for(const anchor of document.querySelectorAll('a[href="./"]'))anchor.addEventListener('click',event=>{

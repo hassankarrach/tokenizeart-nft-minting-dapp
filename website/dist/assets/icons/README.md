@@ -1,1 +1,1 @@
-Lucide icons v0.468.0, ISC license. Source: https://lucide.dev and https://github.com/lucide-icons/lucide/tree/0.468.0/icons . SVGs are bundled locally and embedded inline to inherit interface colors.
+Some interface icons are embedded inline in the HTML and JavaScript and derive from Lucide v0.468.0. Source: https://lucide.dev and https://github.com/lucide-icons/lucide/tree/0.468.0/icons . See `LICENSE` for the ISC terms.

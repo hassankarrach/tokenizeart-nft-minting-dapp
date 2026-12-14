@@ -33,15 +33,10 @@ Safe minting sets ownership before the receiver callback. A callback cannot mint
 
 ## Build and demonstrate
 
-```sh
-npm run compile:bonus
-npm run test:bonus
-```
+Compile and deploy the bonus source in Remix using Solidity **0.8.30**, OpenZeppelin **5.4.0**, optimizer **200 runs**, EVM **shanghai**, and **via IR disabled**.
 
-Solidity **0.8.30**, OpenZeppelin **5.4.0**, optimizer **200 runs**, EVM **shanghai**, via IR **disabled**. Artifacts and standard JSON verification input go to ignored `artifacts/bonus/`. The ordinary compile/test commands still target Art42.
+Follow the [bonus deployment guide](../deployment/bonus/README.md), then the [mint and ownership guide](../mint/bonus/README.md). Put a fresh bonus address in root `.env`, run `npm run configure:client`, and reload `/bonus`. The app reads `artworkSVG()` before minting and embedded tokenURI metadata afterward; both pages retain their own addresses and transaction histories.
 
-Follow the [bonus deployment guide](../deployment/bonus/README.md), then the [mint/ownership/decoder guide](../mint/bonus/README.md). Put a fresh bonus address in root `.env`, run `npm run configure:client`, and reload `/bonus`. The app reads `artworkSVG()` before minting and embedded tokenURI metadata afterward; both pages retain their own addresses and transaction histories.
-
-Four local tests cover interfaces, payment rejection, single issuance, nested JSON/SVG decoding, transfers/approvals, failed receivers, and reentrant attempts. Local Shanghai measurements were 6,573 runtime bytes, 1,182 SVG bytes, and 2,609 URI bytes. Local gas measurements are not public fee estimates.
+Local Shanghai measurements were 6,573 runtime bytes, 1,182 SVG bytes, and 2,609 URI bytes. Local gas measurements are not public fee estimates.
 
 Present this edition separately during correction. It demonstrates complete on-chain content technically, but the subject does not explicitly guarantee bonus credit for a separate edition. The mandatory collection must not be described as fully on-chain.
