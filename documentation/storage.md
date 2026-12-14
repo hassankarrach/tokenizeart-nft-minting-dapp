@@ -16,4 +16,4 @@ Token #6's actual JSON and original PNG were retrieved through the dedicated Pin
 
 The Art42 contract has no URI setter. A new image or metadata file changes its CID; local edits do not update existing NFTs. Maintain active pins and local originals. A CID identifies content but does not guarantee hosting; see [IPFS persistence](https://docs.ipfs.tech/concepts/persistence/).
 
-The bundled PNGs in `website/dist/assets/` are local copies of the published artwork, not interchangeable with IPFS directory CIDs. A gateway error may be a retrieval problem rather than damaged content. Wallet gateways must support the exact request format the wallet uses; a browser service-worker viewer is not sufficient evidence.
+The bundled PNGs in `website/public/assets/` are local copies of the published artwork, not interchangeable with IPFS directory CIDs. A gateway error may be a retrieval problem rather than damaged content. Wallet gateways must support the exact request format the wallet uses; a browser service-worker viewer is not sufficient evidence.

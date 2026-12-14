@@ -16,7 +16,6 @@ Use Node **24** (`.nvmrc`) and npm. Python 3 is used for the optional local NFT 
 ```sh
 npm ci
 cp .env.example .env
-npm run configure:client
 # Optional: enable the local MetaMask NFT artwork gateway (one-time setup)
 npm run setup:nft-gateway-cert
 npm start
@@ -37,7 +36,7 @@ Compile and deploy the contracts in Remix using the settings in `deployment/`. D
 - [`code/`](code/README.md): Solidity contracts and policy/security explanation.
 - [`deployment/`](deployment/README.md): Remix deployment instructions, settings, and public deployment records.
 - [`mint/`](mint/README.md): mint/transfer instructions and transaction evidence.
-- [`website/dist/assets/`](website/dist/assets/): artwork and presentation files used by the frontend.
+- [`website/public/assets/`](website/public/assets/): artwork and presentation files used by the frontend.
 - [`website/`](website/README.md): frontend structure and presentation behavior.
 - [`documentation/`](documentation/README.md): application usage, IPFS, gateway setup, bonus overview, and requirements.
 
@@ -47,4 +46,4 @@ Ethereum's EVM and ERC-721 provide standard NFT ownership, approvals, and transf
 
 IPFS content addresses preserve the original PNGs without storing large images on-chain. The mandatory contract fixes its metadata URI and has no administrator, setter, or upgrade mechanism; continued image availability requires pinning. The separate bonus uses a compact SVG so both artwork and metadata can be reconstructed from contract calls alone. It does not move the original PNG collection on-chain.
 
-The frontend uses HTML, CSS, JavaScript, ethers, and MetaMask. Connecting exposes authorized addresses but is not a signed login. The contract enforces ownership and transfer authorization. Keep private keys, recovery phrases, local certificates, dependencies, and generated artifacts out of Git. GitHub publication is separate from school submission.
+The frontend uses React, Vite, the original CSS, ethers, and MetaMask. Connecting exposes authorized addresses but is not a signed login. The contract enforces ownership and transfer authorization. Keep private keys, recovery phrases, local certificates, dependencies, and generated artifacts out of Git. GitHub publication is separate from school submission.

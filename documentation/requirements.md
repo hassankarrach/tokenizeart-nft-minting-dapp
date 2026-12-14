@@ -4,7 +4,7 @@ Sources: supplied [TokenizeArt v1.00 subject](subject-v1.00.txt) and the saved [
 
 | Requirement | Implementation / evidence | Remaining demonstration |
 | --- | --- | --- |
-| Artwork visibly includes 42 | Ten branded PNGs in `website/dist/assets/`; user-confirmed wallet display | Show the artwork in the owning wallet |
+| Artwork visibly includes 42 | Ten branded PNGs in `website/public/assets/`; user-confirmed wallet display | Show the artwork in the owning wallet |
 | Distributed image storage | Published IPFS image and metadata directories; [storage guide](storage.md) | Keep content pinned; all-ten independent hash audit is not recorded |
 | Explain blockchain/language choices | Root [README](../README.md) | Explain the tradeoffs during correction |
 | NFT standard and readable source | ERC-721/ERC-165, OpenZeppelin, [contract policy](../code/README.md) | Explain ownership, approvals, safe receivers, and immutable metadata |
@@ -21,6 +21,6 @@ The mandatory contract stores IPFS references; only the separate bonus stores co
 
 The correction mirror asks for deployment and minting with the evaluator. Use root `.env` to configure fresh addresses without changing application logic. The bonus has one mint per deployment; deploy another instance if a new mint is required.
 
-The subject's video paragraph concerns an optional demonstration recording and requests a link. The repository's four MP4s under `website/dist/assets/video/` are entrance animations played by the collection page. The mirror uses broader wording, so confirm the campus interpretation for these runtime assets. Link any separate demonstration recording.
+The subject's video paragraph concerns an optional demonstration recording and requests a link. The repository's three MP4s under `website/public/assets/video/` are entrance animations played by the collection page. The mirror uses broader wording, so confirm the campus interpretation for these runtime assets. Link any separate demonstration recording.
 
 Explorer source verification, a separate transfer transaction, marketplace listing, and all-ten hash checking are useful evidence but are not separate mandatory checks explicitly listed in the saved subject. The repository contains no saved public bonus mint or transfer receipt; do not substitute local test transactions for that evidence.

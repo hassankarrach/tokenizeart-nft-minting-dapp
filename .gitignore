@@ -2,6 +2,7 @@ node_modules/
 artifacts/
 cache/
 dist/
+website/public/config.json
 coverage/
 .tools/
 .env

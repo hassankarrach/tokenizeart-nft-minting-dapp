@@ -7,11 +7,18 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "start": "node website/scripts/serve.mjs",
+    "start": "npm run build && node website/scripts/serve.mjs",
+    "dev": "npm run configure:client && vite --config website/vite.config.js --host 127.0.0.1",
+    "build": "npm run configure:client && vite build --config website/vite.config.js",
     "configure:client": "node website/scripts/configure-client.mjs",
     "setup:nft-gateway-cert": "node website/scripts/setup-nft-gateway-cert.mjs"
   },
   "dependencies": {
-    "ethers": "6.15.0"
+    "ethers": "6.15.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
   }
 }

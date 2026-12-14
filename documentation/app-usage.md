@@ -26,4 +26,4 @@ The current owner can review and submit a `safeTransferFrom` transfer. A pending
 
 ## Change the deployment
 
-Set `ART42_CONTRACT_ADDRESS` and/or `ART42_BONUS_CONTRACT_ADDRESS` in root `.env`, then restart `npm start`. Use contract addresses, not transaction hashes. The configuration script generates public `website/dist/config.js`; the committed ABIs describe the two project interfaces. Compile and deploy new contracts in Remix. Do not place wallet secrets in `.env`.
+Set `ART42_CONTRACT_ADDRESS` and/or `ART42_BONUS_CONTRACT_ADDRESS` in root `.env`, then restart `npm start`. Use contract addresses, not transaction hashes. The configuration script generates public `website/dist/config.json`; the committed ABIs describe the two project interfaces. Compile and deploy new contracts in Remix. Do not place wallet secrets in `.env`.

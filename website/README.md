@@ -1,24 +1,24 @@
-# TokenizeArt frontend
+# TokenizeArt React client
 
-The website uses HTML, CSS, JavaScript, ethers, and MetaMask. The files in `dist/` are served directly. From the repository root:
+The home, collection, and bonus pages are React driven. Their original HTML structure and CSS remain in `index.html`, `collection.html`, `bonus.html`, and `public/*.css`. React fills the dynamic slots through portals, so the existing layout and selectors stay in place.
+
+From the repository root, use Node 24:
 
 ```sh
 npm ci
-cp .env.example .env  # first setup only
+cp .env.example .env # first setup only
 npm start
 ```
 
-Open http://localhost:8080. `/collection` uses the ten-token Art42 deployment; `/bonus` uses Art42OnChain. Set their independent addresses in root `.env` and restart the server. See [application usage](../documentation/app-usage.md).
+Open http://localhost:8080. For development, use `npm run dev`. `npm run build` generates `website/dist/`; it is not tracked. The configured contract addresses are written as public settings to `website/public/config.json` during build. Never put wallet secrets in `.env`.
 
-## Main files
+## Source
 
-- `dist/wallet.js`: MetaMask connection and account selection.
-- `dist/mint.js`: mint and transfer review, transaction submission, ownership, and activity.
-- `dist/nft-client.js`: contract compatibility and metadata handling.
-- `dist/collection.js`: artwork selection, previews, search, and entrance videos.
-- `dist/bonus.js`: on-chain SVG and metadata display.
-- `dist/art42-abi.json` and `dist/art42-onchain-abi.json`: contract interfaces.
-- `scripts/configure-client.mjs`: validates public settings and generates `dist/config.js`.
-- `scripts/serve.mjs`: local static server and clean routes.
+- `src/main.jsx` renders the gallery, artwork cards, tabs, metadata, and transaction controls into the original page structure.
+- `src/useWallet.js` manages MetaMask accounts and Sepolia selection.
+- `src/useNft.js` reads ownership and metadata.
+- `src/useTransaction.js` manages mint and transfer review, receipts, and activity.
+- `src/nft.js` contains contract and metadata helpers.
+- `public/assets/` holds the original artwork, fonts, icons, and three entrance videos.
 
-The bundled catalog in `dist/collection.json` provides previews before minting. After minting, metadata comes from the selected contract's `tokenURI`. The four videos in `dist/assets/video/` are entrance animations. The local server never serves root `.env`.
+The collection and bonus pages use separate contract addresses and ABIs. See [application usage](../documentation/app-usage.md).
