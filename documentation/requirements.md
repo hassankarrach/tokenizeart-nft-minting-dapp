@@ -11,7 +11,7 @@ Sources: supplied [TokenizeArt v1.00 subject](subject-v1.00.txt) and the saved [
 | Metadata includes login and 42/title | `hkarrach`, names containing 42; token #6 metadata retrieved through its contract URI | Read live tokenURI and display its JSON/image |
 | Deployment materials | [Remix guide](../deployment/README.md), settings, public records | Deploy a fresh instance when required by the evaluator |
 | Public mint | [Token #6 mint](../mint/sepolia-mint-token-6.json) with an explorer transaction link | Mint an available token during correction |
-| Display and ownership | MetaMask display confirmed through the [local gateway](local-nft-gateway.md); app reads live owner/metadata | Read current ownerOf; a historical mint recipient is not current ownership proof |
+| Display and ownership | MetaMask display confirmed through the [local gateway](local-nft-gateway.md); app reads live owner/metadata | Before correction, run `npm run setup:nft-gateway-cert` and trust its CA in Brave; read current ownerOf because a historical mint recipient is not current ownership proof |
 | Documentation and required folders | Root README; `code/`, `deployment/`, `mint/`, `documentation/` | Rehearse from the submitted checkout |
 | Graphical minting website bonus | `/collection` and `/bonus`, MetaMask review/signing, availability and transaction feedback | Demonstrate the configured public deployment |
 | On-chain image and metadata bonus | Separate [Art42OnChain edition](bonus.md); public deployment and exact runtime match verified | Public bonus mint and wallet display are not yet recorded; explain that this is a separate edition |

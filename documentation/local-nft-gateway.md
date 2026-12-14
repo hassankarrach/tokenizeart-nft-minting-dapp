@@ -22,16 +22,23 @@ Run from the repository root. First check the actual upstream:
 python3 documentation/local-nft-gateway.py --check
 ```
 
-Continue after `PASS`. Install [mkcert](https://github.com/FiloSottile/mkcert#installation) and `certutil` (usually Linux package `libnss3-tools`), then create a dedicated local certificate:
+Continue after `PASS`, then create the local certificate:
 
 ```sh
-mkdir -p .tools/nft-gateway/ca
-TRUST_STORES=nss CAROOT="$PWD/.tools/nft-gateway/ca" mkcert -install
-CAROOT="$PWD/.tools/nft-gateway/ca" mkcert -cert-file .tools/nft-gateway/cert.pem -key-file .tools/nft-gateway/key.pem localhost '*.ipfs.localhost' 127.0.0.1 ::1
+npm run setup:nft-gateway-cert
+```
+
+The script requires Node and OpenSSL, runs without `sudo`, and is safe to rerun. It creates a private local CA under `~/.local/share/tokenizeart/nft-gateway/` and the gateway certificate under `.tools/nft-gateway/`. The CA private key remains outside the repository; do not share it.
+
+To trust that CA in Brave, open `brave://settings/certificates`, choose **Authorities → Import**, and select `~/.local/share/tokenizeart/nft-gateway/rootCA.pem`. Enable trust for identifying websites, then restart Brave. This is a one-time browser-profile step; the script cannot silently change Brave's trust settings. Other browsers need the same CA imported in their own certificate settings.
+
+Then start the site and gateway:
+
+```sh
 npm start
 ```
 
-`npm start` runs both the website on port 8080 and the HTTPS NFT gateway on port 9443. It starts the website alone with a warning when the local certificate or key is absent. Stop both with Ctrl+C. On macOS, `mkcert -install` may require an administrator password to add its CA to the system trust store; creating the certificate alone does not establish browser trust. Restart the browser after installing trust. Certificate keys and `.tools/` stay outside Git.
+`npm start` runs both the website on port 8080 and the HTTPS NFT gateway on port 9443. It starts the website alone with a warning when the local certificate or key is absent. Stop both with Ctrl+C. The CA is specific to this machine; repeat setup and trust the CA separately on any other machine. The generated certificate keys and `.tools/` stay outside Git.
 
 ## Verify the exact URLs
 
@@ -48,10 +55,10 @@ Success means MetaMask displays **42 — Webbed Chase #06** and its original art
 
 ## Stop and remove trust
 
-Restore the previous MetaMask gateway and stop the adapter with Ctrl+C. To remove this dedicated browser CA:
+Restore the previous MetaMask gateway and stop the adapter with Ctrl+C. To remove this dedicated browser CA, delete **TokenizeArt Local NFT Gateway Root CA** from Brave's Authorities list. Then remove the local CA files:
 
 ```sh
-TRUST_STORES=nss CAROOT="$PWD/.tools/nft-gateway/ca" mkcert -uninstall
+rm -r "$HOME/.local/share/tokenizeart/nft-gateway"
 ```
 
 The on-chain bonus has embedded media and does not require this gateway.

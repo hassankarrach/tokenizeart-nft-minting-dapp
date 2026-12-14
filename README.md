@@ -17,10 +17,14 @@ Use Node **24** (`.nvmrc`) and npm. Python 3 is used for the optional local NFT 
 npm ci
 cp .env.example .env
 npm run configure:client
+# Optional: enable the local MetaMask NFT artwork gateway (one-time setup)
+npm run setup:nft-gateway-cert
 npm start
 ```
 
 Copy `.env.example` only on first setup. Open http://localhost:8080 in Brave or another browser with MetaMask, connect an account, and use **Ethereum Sepolia**, chain ID **11155111**. Minting is free; transactions consume test ETH for gas. All public writes require your wallet confirmation.
+
+The optional certificate setup requires no `sudo`; import its CA into Brave as described in the [local NFT gateway guide](documentation/local-nft-gateway.md). The web client works without setting up the gateway.
 
 For a fresh deployment, set `ART42_CONTRACT_ADDRESS` and/or `ART42_BONUS_CONTRACT_ADDRESS` in root `.env`, then restart `npm start`. Use contract addresses, not transaction hashes. The pages support the two project interfaces; they are not a universal NFT contract adapter. No wallet secrets belong in configuration.
 

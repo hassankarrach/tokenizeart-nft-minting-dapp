@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node website/scripts/serve.mjs",
-    "configure:client": "node website/scripts/configure-client.mjs"
+    "configure:client": "node website/scripts/configure-client.mjs",
+    "setup:nft-gateway-cert": "node website/scripts/setup-nft-gateway-cert.mjs"
   },
   "dependencies": {
     "ethers": "6.15.0"
